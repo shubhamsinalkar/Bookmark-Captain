@@ -53,7 +53,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toast && (
           <div
             key={toast.id}
-            className="pointer-events-auto flex max-w-full animate-toast items-center gap-3 rounded-xl bg-ink py-2 pr-2 pl-4 text-sm text-surface shadow-float"
+            className="pointer-events-auto flex max-w-full animate-toast items-center gap-3 rounded-3xl bg-ink py-2 pr-2 pl-5 text-[15px] font-medium text-surface shadow-float"
           >
             {toast.tone === 'error' && <CircleAlert size={16} className="shrink-0" aria-hidden />}
             <span className="min-w-0 py-1">{toast.message}</span>
@@ -65,7 +65,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   close();
                   toast.action?.onClick();
                 }}
-                className="shrink-0 rounded-lg bg-surface/15 px-3 py-1 font-semibold transition-colors hover:bg-surface/25"
+                className="shrink-0 rounded-full bg-surface/12 px-4 py-1.5 font-[650] transition-colors hover:bg-surface/20"
               >
                 {toast.action.label}
               </button>

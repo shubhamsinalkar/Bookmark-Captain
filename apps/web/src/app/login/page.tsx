@@ -1,13 +1,22 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { type AuthMode, PasswordAuthForm } from '@/components/password-auth-form';
-import { SourceStack } from '@/components/landing/source-stack';
+import { SaveCard } from '@/components/landing/save-card';
 import { BrandMark } from '@/components/ui/brand';
 import { GoogleLogo } from '@/components/ui/google-logo';
-import { buttonSecondary, hint, panel } from '@/components/ui/styles';
+import { buttonSecondary, hint } from '@/components/ui/styles';
 import { getAuthProviders, getCurrentUser } from '@/lib/api/server';
 import { PUBLIC_API_URL } from '@/lib/config';
+
+export const viewport: Viewport = { themeColor: '#06040d' };
+
+/** Sample saves drifting above the headline. The angles match the landing page's opening. */
+const CARDS = [
+  { id: 1, place: 'top-[7%] left-[7%] w-[31%] -rotate-7' },
+  { id: 6, place: 'top-[27%] left-[46%] w-[24%] rotate-5' },
+  { id: 8, place: '-top-[6%] right-[5%] w-[27%] rotate-6' },
+];
 
 export async function generateMetadata({
   searchParams,
@@ -43,43 +52,44 @@ export default async function LoginPage({
       : null;
 
   return (
-    <main className="grid min-h-dvh lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+    <main
+      data-theme="dark"
+      data-night
+      className="grid min-h-dvh bg-[#06040d] text-ink lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
+    >
+      {/* Picks up where the landing page's last screen leaves off. */}
       <section
         aria-hidden
-        className="relative hidden flex-col justify-between overflow-hidden bg-[#150c24] p-12 text-white lg:flex"
+        className="relative hidden overflow-hidden bg-[radial-gradient(90%_70%_at_40%_100%,#5b45d6,var(--color-haze)_62%,transparent)] lg:block"
       >
-        <div className="pointer-events-none absolute -top-40 -left-32 size-136 rounded-full bg-[#c8358f]/35 blur-[120px]" />
-        <div className="pointer-events-none absolute -right-24 -bottom-48 size-120 rounded-full bg-[#5b52f0]/30 blur-[120px]" />
-        <Link
-          href="/"
-          className="relative inline-flex items-center gap-2.5 text-[15px] font-semibold"
-        >
-          <BrandMark />
-          Bookmark Captain
-        </Link>
-        <div className="relative">
-          <SourceStack />
-        </div>
-        <p className="relative max-w-md font-display text-[2.6rem] leading-[1.05] tracking-[-0.01em] text-balance">
-          Every post you saved, on every platform, in one calm inbox.
+        {CARDS.map(({ id, place }) => (
+          <SaveCard key={id} id={id} className={`absolute h-auto shadow-lift ${place}`} />
+        ))}
+        <p className="absolute inset-x-12 bottom-14 type-display text-[clamp(4rem,8vw,8.5rem)] leading-[0.9]">
+          Later
+          <br />
+          starts now
         </p>
       </section>
 
-      <section className="flex flex-col items-center justify-center px-5 py-12 sm:px-8">
-        <div className="w-full max-w-sm">
-          <header className="mb-8">
-            <BrandMark size={44} className="mb-6" />
-            <h1 className="text-[28px] leading-tight font-semibold tracking-[-0.02em]">
+      <section className="mx-auto flex w-full max-w-114 flex-col px-5 py-7">
+        <Link href="/" className="inline-flex items-center gap-2.5 self-start font-semibold">
+          <BrandMark />
+          Bookmark Captain
+        </Link>
+        <div className="my-auto py-10">
+          <header className="mb-9">
+            <h1 className="type-display text-[clamp(2.6rem,4vw,3.3rem)] leading-[0.95] text-balance">
               {mode === 'signup' ? 'Create your account' : 'Sign in to Bookmark Captain'}
             </h1>
-            <p className={`${hint} mt-2`}>
+            <p className="mt-4 text-ink-soft">
               {mode === 'signup'
                 ? 'Bring every saved post, from every platform, into one inbox.'
                 : 'Every post you saved, on every platform, in one inbox.'}
             </p>
           </header>
 
-          <div className={`${panel} space-y-5 p-6`}>
+          <div className="space-y-6">
             {errorMessage && (
               <p
                 role="alert"
@@ -92,7 +102,7 @@ export default async function LoginPage({
             {providers.google && (
               <a
                 href={new URL('/auth/google', PUBLIC_API_URL).toString()}
-                className={`${buttonSecondary} w-full gap-2.5 py-2.5`}
+                className={`${buttonSecondary} h-12 w-full gap-2.5 text-[15px]`}
               >
                 <GoogleLogo />
                 Continue with Google
@@ -113,15 +123,6 @@ export default async function LoginPage({
               <p className={`${hint} text-center`}>No sign-in method is configured.</p>
             )}
           </div>
-
-          <p className="mt-6 text-center text-sm">
-            <Link
-              href="/"
-              className="text-ink-soft underline-offset-4 hover:text-ink hover:underline"
-            >
-              What is Bookmark Captain?
-            </Link>
-          </p>
         </div>
       </section>
     </main>

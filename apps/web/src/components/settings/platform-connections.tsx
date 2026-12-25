@@ -90,12 +90,10 @@ export function PlatformConnections() {
   if (view.phase !== 'ready') {
     return (
       <div className="flex flex-wrap items-center gap-5 rounded-2xl border border-dashed border-rule-strong bg-surface/60 p-5">
-        <div className="flex -space-x-2">
+        <div className="flex gap-1.5">
           {(['x', 'reddit', 'instagram', 'linkedin', 'youtube', 'substack'] as const).map(
             (platform) => (
-              <span key={platform} className="rounded-[11px] ring-2 ring-paper">
-                <PlatformLogo platform={platform} size={36} />
-              </span>
+              <PlatformLogo key={platform} platform={platform} size={30} />
             ),
           )}
         </div>
@@ -159,7 +157,7 @@ export function PlatformConnections() {
                   </p>
                 )}
                 {platform.enabled && (
-                  <div className="mt-2 -ml-2.5 flex flex-wrap gap-1">
+                  <div className="mt-2 -ml-3 flex flex-wrap gap-1">
                     <button
                       type="button"
                       className={buttonGhost}

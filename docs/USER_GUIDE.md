@@ -315,9 +315,9 @@ changes it. Changing it asks for the current password and signs out your other d
 
 To disconnect Chrome completely: extension popup → **Disconnect this browser**.
 
-**Theme**: System (follows your device), Light or Dark. Switch it from the menu under your name
-(bottom left; top right on a phone) or **Settings → Appearance**. The choice is remembered per
-browser.
+**Theme**: Dark (the default), Light, or System (follows your device). Switch it from the menu under
+your name (bottom left; top right on a phone) or **Settings → Appearance**. The choice is remembered
+per browser. The home page and the sign-in page are always dark.
 
 ---
 

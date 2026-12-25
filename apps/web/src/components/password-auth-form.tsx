@@ -108,7 +108,7 @@ export function PasswordAuthForm({ mode }: { mode: AuthMode }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
       {signingUp && (
         <div className="space-y-1.5">
           <label htmlFor={`${id}-name`} className="block text-sm font-medium">
@@ -167,7 +167,11 @@ export function PasswordAuthForm({ mode }: { mode: AuthMode }) {
         </p>
       )}
 
-      <button type="submit" disabled={pending} className={`${buttonPrimary} w-full py-2.5`}>
+      <button
+        type="submit"
+        disabled={pending}
+        className={`${buttonPrimary} h-12 w-full text-[15px]`}
+      >
         {signingUp
           ? pending
             ? 'Creating account…'

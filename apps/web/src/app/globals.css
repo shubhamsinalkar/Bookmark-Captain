@@ -1,49 +1,43 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens. A cool neutral canvas with white surfaces; platform logos and thumbnails bring
- * the colour, so chrome stays quiet. Magenta is the one accent: unread, focus, AI. Dark mode
- * redefines the same names below.
+ * Design tokens. The landing page's night sky carries through the app: violet-black space,
+ * near-white ink, one violet accent (unread, focus, AI). Platform logos and thumbnails bring the
+ * rest of the colour. Dark is the default look (lib/theme.ts); it redefines the same names below.
  */
 @theme {
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
-  --color-paper: #f6f7f9;
+  --color-paper: #f6f4fc;
+  --color-haze: #e6dffb;
   --color-surface: #ffffff;
-  --color-sunken: #f0f2f5;
-  --color-ink: #0f1729;
-  --color-ink-soft: #5e6878;
-  --color-ink-faint: #9aa2b1;
-  --color-rule: #e5e8ed;
-  --color-rule-strong: #d2d7df;
-  --color-accent: #a3207f;
-  --color-accent-wash: #fbeaf5;
-  --color-focus: #a3207f;
+  --color-sunken: #efebf9;
+  --color-quiet: #e6e0f8;
+  --color-quiet-hover: #d8cff4;
+  --color-ink: #150d33;
+  --color-ink-soft: #5a5178;
+  --color-ink-faint: #9189ad;
+  --color-rule: #e6e1f3;
+  --color-rule-strong: #d0c8e6;
+  --color-accent: #5b3fd6;
+  --color-accent-wash: #ece7ff;
+  --color-focus: #5b3fd6;
   --color-danger: #c62828;
   --color-danger-wash: #fdeeee;
   --color-caution: #9a5b00;
   --color-good: #18794e;
-  --color-brand: #a3207f;
   --color-brand-deep: #5b1488;
 
-  --shadow-card: 0 1px 2px rgb(15 23 41 / 0.04), 0 1px 3px rgb(15 23 41 / 0.05);
-  --shadow-lift: 0 2px 4px rgb(15 23 41 / 0.04), 0 16px 32px -14px rgb(15 23 41 / 0.2);
-  --shadow-float: 0 18px 40px -16px rgb(15 23 41 / 0.32), 0 2px 6px -2px rgb(15 23 41 / 0.1);
+  --shadow-card: 0 1px 2px rgb(21 13 51 / 0.05), 0 1px 3px rgb(21 13 51 / 0.05);
+  --shadow-lift: 0 2px 4px rgb(21 13 51 / 0.05), 0 16px 32px -14px rgb(21 13 51 / 0.24);
+  --shadow-float: 0 18px 40px -16px rgb(21 13 51 / 0.34), 0 2px 6px -2px rgb(21 13 51 / 0.12);
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --animate-rise: rise 420ms var(--ease-out-quint) both;
   --animate-pop: pop 150ms var(--ease-out-quint);
   --animate-arrive: arrive 1600ms var(--ease-out-quint);
   --animate-toast: toast 240ms var(--ease-out-quint);
 
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-  }
   @keyframes pop {
     from {
       opacity: 0;
@@ -84,26 +78,37 @@
     color-scheme: light;
   }
 
-  :root[data-theme='dark'] {
+  /* On any element, not only <html>: the landing and sign-in pages are dark in every theme. */
+  [data-theme='dark'] {
     color-scheme: dark;
-    --color-paper: #0b0e13;
-    --color-surface: #12161d;
-    --color-sunken: #1a1f28;
-    --color-ink: #e9edf3;
-    --color-ink-soft: #9ba4b3;
-    --color-ink-faint: #667080;
-    --color-rule: #232934;
-    --color-rule-strong: #323a47;
-    --color-accent: #f08bd3;
-    --color-accent-wash: #33152c;
-    --color-focus: #f08bd3;
+    --color-paper: #0a0716;
+    --color-haze: #1a1236;
+    --color-surface: #141028;
+    --color-sunken: #1e1839;
+    --color-quiet: #2a2050;
+    --color-quiet-hover: #3b2e6e;
+    --color-ink: #f8f6ff;
+    --color-ink-soft: #bab2d6;
+    --color-ink-faint: #8178a3;
+    --color-rule: #261f45;
+    --color-rule-strong: #3a3066;
+    --color-accent: #8f7bff;
+    --color-accent-wash: #251c4f;
+    --color-focus: #8f7bff;
     --color-danger: #ff8a80;
-    --color-danger-wash: #2c1719;
+    --color-danger-wash: #331726;
     --color-caution: #f5c451;
     --color-good: #6fd3a0;
-    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
-    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 36px -14px rgb(0 0 0 / 0.65);
-    --shadow-float: 0 18px 40px -16px rgb(0 0 0 / 0.7), 0 2px 6px -2px rgb(0 0 0 / 0.5);
+    --shadow-card: none;
+    --shadow-lift: 0 18px 40px -14px rgb(0 0 0 / 0.7);
+    --shadow-float: 0 20px 48px -12px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(143 123 255 / 0.08);
+  }
+
+  /* Pages that are always dark also own what shows past their edges when overscrolling. */
+  html:has([data-night]),
+  html:has([data-night]) body {
+    color-scheme: dark;
+    background: #06040d;
   }
 
   html {
@@ -168,7 +173,7 @@
   --tint-base: 0.965;
   --tint-ink: 0.45;
 }
-:root[data-theme='dark'] {
+[data-theme='dark'] {
   --tint-hi: 0.34;
   --tint-lo: 0.29;
   --tint-base: 0.23;
@@ -191,37 +196,12 @@
   color: oklch(var(--tint-ink) 0.14 var(--hue));
 }
 
-/*
- * The hero headline reads itself: each line starts in faint "unread" ink, then a reading pass
- * fills it in from the left. The read ink deepens toward the accent at the baseline. The top
- * layer is twice the line's width (transparent half, faint half), so sliding it uncovers the
- * ink underneath. Set `--read-delay` per line. Reduced motion lands on the read state at once.
- */
-@utility ink-read {
-  color: transparent;
-  background-image:
-    linear-gradient(90deg, transparent 45%, var(--color-ink-faint) 55%),
-    linear-gradient(
-      180deg,
-      var(--color-ink) 40%,
-      color-mix(in oklab, var(--color-ink), var(--color-accent) 45%)
-    );
-  background-size:
-    220% 100%,
-    100% 100%;
-  background-position:
-    0 0,
-    0 0;
-  background-clip: text;
-  animation: read-through 900ms var(--ease-out-quint) var(--read-delay, 0ms) both;
-}
-
-@keyframes read-through {
-  from {
-    background-position:
-      100% 0,
-      0 0;
-  }
+/* Headings: heavy, slightly narrow Archivo, the same voice as the landing page. */
+@utility type-display {
+  font-weight: 800;
+  font-stretch: 80%;
+  letter-spacing: -0.03em;
+  word-spacing: 0.06em;
 }
 
 /* Horizontal chip rows on phones scroll without showing a scrollbar. */

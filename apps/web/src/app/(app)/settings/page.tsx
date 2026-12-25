@@ -27,10 +27,10 @@ function Section({
   return (
     <section
       id={id}
-      className="grid scroll-mt-24 gap-x-12 gap-y-4 border-t border-rule py-9 lg:grid-cols-[16rem_minmax(0,1fr)]"
+      className="grid scroll-mt-24 gap-x-12 gap-y-4 border-t border-rule py-11 lg:grid-cols-[17rem_minmax(0,1fr)]"
     >
       <div className="space-y-1.5">
-        <h2 className="text-base font-semibold">{title}</h2>
+        <h2 className="text-xl leading-tight font-bold tracking-[-0.01em]">{title}</h2>
         <p className={`${hint} max-w-sm`}>{description}</p>
       </div>
       <div className="min-w-0">{children}</div>
@@ -46,7 +46,7 @@ export default async function SettingsPage() {
     <div className="max-w-5xl">
       <header className="pb-8">
         <h1 className={pageTitle}>Settings</h1>
-        <p className={`${hint} mt-1`}>
+        <p className="mt-1.5 text-ink-soft">
           Choose where your saves come from and which devices can add them.
         </p>
       </header>

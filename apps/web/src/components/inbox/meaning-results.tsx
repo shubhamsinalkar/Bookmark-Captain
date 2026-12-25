@@ -39,7 +39,10 @@ export function MeaningResults({
   return (
     <section aria-labelledby="meaning-heading" className="mt-10 space-y-4">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 id="meaning-heading" className="inline-flex items-center gap-2 text-base font-semibold">
+        <h2
+          id="meaning-heading"
+          className="inline-flex items-center gap-2 text-xl font-bold tracking-[-0.01em]"
+        >
           <span className="grid size-7 place-items-center rounded-lg bg-accent-wash text-accent">
             <Sparkles size={15} aria-hidden />
           </span>

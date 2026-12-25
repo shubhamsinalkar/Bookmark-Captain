@@ -9,7 +9,7 @@ import { faviconUrl, hueFor } from '@/lib/thumbnail';
 
 interface TileProps {
   size: number;
-  /** A CSS background for brand tiles; neutral tiles follow the theme. */
+  /** A CSS background for brand tiles; without one, `className` sets the tile's look. */
   background?: string | null;
   className?: string;
   /** Names the tile for screen readers; without it the tile is decorative. */
@@ -22,9 +22,7 @@ function Tile({ size, background, className = '', label, style, children }: Tile
   return (
     <span
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
-      className={`relative inline-grid shrink-0 place-items-center overflow-hidden ring-1 ring-inset ${
-        background ? 'ring-black/5 dark:ring-white/10' : 'bg-surface text-ink ring-rule'
-      } ${className}`}
+      className={`relative inline-grid shrink-0 place-items-center overflow-hidden ring-1 ring-black/5 ring-inset dark:ring-white/10 ${className}`}
       style={{
         width: size,
         height: size,
@@ -37,6 +35,9 @@ function Tile({ size, background, className = '', label, style, children }: Tile
     </span>
   );
 }
+
+/** Logos without a brand tile sit on white in both themes, the way they are drawn to be seen. */
+const WHITE_TILE = 'bg-white';
 
 interface LogoProps {
   size?: number;
@@ -65,7 +66,7 @@ export function Favicon({ host, size = 20, className, label }: LogoProps & { hos
 
   const glyph = Math.round(size * 0.62);
   return (
-    <Tile size={size} label={label} className={className}>
+    <Tile size={size} label={label} className={`${WHITE_TILE} ${className ?? ''}`}>
       {/* A remote icon from any site: next/image would need every host allow-listed. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -98,7 +99,12 @@ export function PlatformLogo({
   if (logo) {
     const glyph = Math.round(size * logo.scale);
     return (
-      <Tile size={size} background={logo.tile} className={className} label={label}>
+      <Tile
+        size={size}
+        background={logo.tile}
+        className={`${logo.tile ? '' : `${WHITE_TILE} text-black`} ${className ?? ''}`}
+        label={label}
+      >
         <svg viewBox="0 0 24 24" width={glyph} height={glyph} aria-hidden>
           {logo.shapes.map((shape) => (
             <path key={shape.d.slice(0, 24)} d={shape.d} fill={shape.fill} />
@@ -110,7 +116,7 @@ export function PlatformLogo({
 
   if (platform === 'manual') {
     return (
-      <Tile size={size} className={`text-ink-soft ${className ?? ''}`} label={label}>
+      <Tile size={size} className={`${WHITE_TILE} text-[#5a5178] ${className ?? ''}`} label={label}>
         <Link2 size={Math.round(size * 0.55)} strokeWidth={2} aria-hidden />
       </Tile>
     );

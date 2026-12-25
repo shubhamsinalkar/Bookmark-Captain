@@ -54,7 +54,7 @@ export function SearchOrSave({
   return (
     <form onSubmit={handleSubmit} role="search" className="space-y-2">
       <div
-        className={`flex h-12 items-center gap-2.5 rounded-2xl border bg-surface pr-1.5 pl-4 shadow-card transition-[border-color,box-shadow] focus-within:ring-4 ${
+        className={`flex h-14 items-center gap-3 rounded-full border bg-surface pr-2 pl-5 shadow-card transition-[border-color,box-shadow] focus-within:ring-4 ${
           isLink
             ? 'border-accent/60 ring-accent/10 focus-within:ring-accent/15'
             : 'border-rule-strong hover:border-ink-faint focus-within:border-accent focus-within:ring-accent/15'
@@ -84,26 +84,26 @@ export function SearchOrSave({
           autoComplete="off"
           spellCheck={false}
           enterKeyHint={isLink ? 'go' : 'search'}
-          className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-faint focus-visible:outline-none"
+          className="h-full min-w-0 flex-1 bg-transparent text-[17px] text-ink outline-none placeholder:text-ink-faint focus-visible:outline-none"
         />
         {value && !save.isPending && (
           <button
             type="button"
             aria-label="Clear"
             onClick={() => onChange('')}
-            className="grid size-8 shrink-0 place-items-center rounded-lg text-ink-soft hover:bg-sunken hover:text-ink"
+            className="grid size-8 shrink-0 place-items-center rounded-full text-ink-soft hover:bg-sunken hover:text-ink"
           >
             <X size={16} aria-hidden />
           </button>
         )}
         {isLink ? (
-          <button type="submit" disabled={save.isPending} className={`${buttonAccent} h-9 px-3.5`}>
+          <button type="submit" disabled={save.isPending} className={`${buttonAccent} h-10`}>
             {save.isPending && <LoaderCircle size={15} className="animate-spin" aria-hidden />}
             {save.isPending ? 'Saving…' : 'Save link'}
           </button>
         ) : (
           !value && (
-            <kbd className="mr-1.5 hidden h-6 min-w-6 place-items-center rounded-md border border-rule border-b-2 bg-sunken px-1.5 text-xs font-semibold text-ink-soft can-hover:grid">
+            <kbd className="mr-1.5 hidden h-7 min-w-7 place-items-center rounded-lg bg-quiet px-1.5 font-sans text-sm font-bold text-ink-soft can-hover:grid">
               /
             </kbd>
           )

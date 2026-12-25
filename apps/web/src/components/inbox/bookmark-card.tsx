@@ -194,7 +194,7 @@ export function BookmarkCard({
         icon={<SourceIcon platform={bookmark.platform} url={bookmark.url} size={36} />}
       >
         <div className="flex items-start gap-3">
-          <h2 className="line-clamp-2 min-w-0 flex-1 text-[15px] leading-snug font-semibold tracking-[-0.01em]">
+          <h2 className="line-clamp-2 min-w-0 flex-1 text-base leading-snug font-[650] tracking-[-0.01em]">
             {unreadDot}
             {titleLink}
           </h2>
@@ -247,7 +247,7 @@ export function BookmarkCard({
           <span className="ml-auto" />
           {age}
         </div>
-        <h2 className="mt-1.5 line-clamp-3 text-base leading-snug font-semibold tracking-[-0.01em]">
+        <h2 className="mt-2 line-clamp-3 text-[17px] leading-snug font-[650] tracking-[-0.01em]">
           {unreadDot}
           {titleLink}
         </h2>
@@ -284,7 +284,7 @@ function ListRow({
       data-bookmark-id={bookmark.id}
       data-selected={selected}
       data-leaving={leaving}
-      className="group relative flex gap-3.5 px-4 py-4 transition-[background-color,opacity,transform] duration-200 ease-out has-[[data-open=true]]:z-30 can-hover:hover:bg-sunken/40 data-[leaving=true]:translate-x-4 data-[leaving=true]:opacity-0 data-[selected=true]:bg-accent-wash/40 data-[selected=true]:shadow-[inset_3px_0_0_var(--color-accent)] sm:px-5"
+      className="group relative flex gap-3.5 rounded-[inherit] px-4 py-4 transition-[background-color,opacity,transform] duration-200 ease-out has-[[data-open=true]]:z-30 can-hover:hover:bg-sunken/40 data-[leaving=true]:translate-x-4 data-[leaving=true]:opacity-0 data-[selected=true]:bg-accent-wash/40 data-[selected=true]:shadow-[inset_3px_0_0_var(--color-accent)] sm:px-5"
     >
       <span className="mt-0.5">{icon}</span>
       <div className="flex min-w-0 flex-1 flex-col">{children}</div>

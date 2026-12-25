@@ -67,6 +67,7 @@ function SidebarLink({
   label,
   count,
   highlight = false,
+  quiet = false,
 }: {
   href: string;
   active: boolean;
@@ -75,12 +76,14 @@ function SidebarLink({
   count?: number | undefined;
   /** Draws the count in the accent colour (unread items waiting). */
   highlight?: boolean;
+  /** No filled background when active, for "no filter": only real choices should stand out. */
+  quiet?: boolean;
 }) {
   return (
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
-      className="group/link flex h-9 items-center gap-3 rounded-[10px] px-2.5 text-sm text-ink-soft transition-colors hover:bg-sunken hover:text-ink aria-[current=page]:bg-surface aria-[current=page]:font-semibold aria-[current=page]:text-ink aria-[current=page]:shadow-card aria-[current=page]:ring-1 aria-[current=page]:ring-rule"
+      className={`group/link flex h-10 items-center gap-3 rounded-full px-3.5 text-[15px] text-ink-soft transition-colors hover:bg-sunken hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink ${quiet ? '' : 'aria-[current=page]:bg-quiet'}`}
     >
       <span className="grid w-5 shrink-0 place-items-center">{icon}</span>
       <span className="min-w-0 flex-1 truncate">{label}</span>
@@ -88,7 +91,7 @@ function SidebarLink({
         <span
           className={`text-xs tabular-nums ${
             highlight
-              ? 'rounded-full bg-accent px-1.5 py-px font-semibold text-surface'
+              ? 'rounded-full bg-accent px-2 py-0.5 font-bold text-surface'
               : 'text-ink-faint group-aria-[current=page]/link:text-ink-soft'
           }`}
         >
@@ -104,8 +107,8 @@ export function Sidebar({ user }: { user: User }) {
   const { pathname, onInbox, view, source, counts, sources } = useNavigationState();
 
   return (
-    <aside className="sticky top-0 hidden h-dvh flex-col border-r border-rule bg-paper lg:flex">
-      <div className="flex h-16 items-center px-5">
+    <aside className="sticky top-0 hidden h-dvh flex-col border-r border-rule lg:flex">
+      <div className="flex h-21 items-center px-6">
         <Wordmark href="/inbox" />
       </div>
 
@@ -125,12 +128,13 @@ export function Sidebar({ user }: { user: User }) {
         </nav>
 
         <nav aria-label="Sources" className="space-y-0.5">
-          <p className="px-2.5 pb-1.5 text-xs font-medium text-ink-soft">Sources</p>
+          <p className="px-3.5 pb-2 text-[13px] font-medium text-ink-soft">Sources</p>
           <SidebarLink
             href={inboxHref({ view })}
             active={onInbox && !source}
             icon={<Layers size={17} strokeWidth={1.8} aria-hidden />}
             label="Every source"
+            quiet
           />
           {sources.map((item) => (
             <SidebarLink
@@ -144,7 +148,7 @@ export function Sidebar({ user }: { user: User }) {
           ))}
           <Link
             href="/settings#platforms"
-            className="flex h-9 items-center gap-3 rounded-[10px] px-2.5 text-sm text-ink-soft transition-colors hover:bg-sunken hover:text-ink"
+            className="flex h-10 items-center gap-3 rounded-full px-3.5 text-[15px] text-ink-soft transition-colors hover:bg-sunken hover:text-ink"
           >
             <span className="grid size-5 place-items-center rounded-md border border-dashed border-rule-strong">
               <Plus size={13} aria-hidden />
@@ -167,12 +171,23 @@ export function Sidebar({ user }: { user: User }) {
   );
 }
 
-function Chip({ href, active, children }: { href: string; active: boolean; children: ReactNode }) {
+function Chip({
+  href,
+  active,
+  quiet = false,
+  children,
+}: {
+  href: string;
+  active: boolean;
+  /** As in `SidebarLink`. */
+  quiet?: boolean;
+  children: ReactNode;
+}) {
   return (
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
-      className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full border border-rule bg-surface px-3.5 text-sm font-medium text-ink-soft shadow-card transition-colors aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-surface"
+      className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-quiet px-3.5 text-sm font-medium text-ink-soft transition-colors aria-[current=page]:font-semibold ${quiet ? 'aria-[current=page]:text-ink' : 'aria-[current=page]:bg-ink aria-[current=page]:text-surface'}`}
     >
       {children}
     </Link>
@@ -186,7 +201,7 @@ export function MobileHeader({ user }: { user: User }) {
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-rule bg-paper/85 backdrop-blur-xl lg:hidden">
-        <div className="flex h-14 items-center gap-2.5 px-4 sm:px-6">
+        <div className="flex h-15 items-center gap-2.5 px-4 sm:px-6">
           <Link href="/inbox" className="flex items-center gap-2.5 rounded-lg">
             <BrandMark size={28} />
             <span className="text-[15px] font-semibold tracking-[-0.01em]">Bookmark Captain</span>
@@ -223,7 +238,7 @@ export function MobileHeader({ user }: { user: User }) {
               aria-label="Sources"
               className="scrollbar-none flex gap-2 overflow-x-auto px-4 sm:px-6"
             >
-              <Chip href={inboxHref({ view })} active={!source}>
+              <Chip href={inboxHref({ view })} active={!source} quiet>
                 Every source
               </Chip>
               {sources.map((item) => (

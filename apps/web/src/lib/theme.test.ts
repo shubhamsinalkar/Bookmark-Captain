@@ -30,10 +30,20 @@ describe('themeScript', () => {
     expect(document.documentElement.dataset.theme).toBe('light');
   });
 
-  it('follows the device without a saved choice', () => {
-    deviceIsDark(true);
+  it('is dark without a saved choice, whatever the device uses', () => {
+    deviceIsDark(false);
     runThemeScript();
     expect(document.documentElement.dataset.theme).toBe('dark');
+  });
+
+  it.each([
+    [true, 'dark'],
+    [false, 'light'],
+  ])('follows the device when "system" is chosen (device dark: %s)', (dark, expected) => {
+    deviceIsDark(dark);
+    localStorage.setItem(THEME_STORAGE_KEY, 'system');
+    runThemeScript();
+    expect(document.documentElement.dataset.theme).toBe(expected);
   });
 });
 
@@ -48,10 +58,11 @@ describe('applyTheme', () => {
 });
 
 describe('parseTheme', () => {
-  it('treats anything unrecognised as "system"', () => {
+  it('keeps a saved choice and treats anything else as dark, the default', () => {
+    expect(parseTheme('system')).toBe('system');
     expect(parseTheme('dark')).toBe('dark');
     expect(parseTheme('light')).toBe('light');
-    expect(parseTheme('purple')).toBe('system');
-    expect(parseTheme(null)).toBe('system');
+    expect(parseTheme('purple')).toBe('dark');
+    expect(parseTheme(null)).toBe('dark');
   });
 });

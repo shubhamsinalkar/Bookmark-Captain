@@ -3,8 +3,11 @@ export type Theme = (typeof THEMES)[number];
 
 export const THEME_STORAGE_KEY = 'bc:theme';
 
+/** Dark until someone picks otherwise, so signing in from the (dark) landing page feels seamless. */
+export const DEFAULT_THEME: Theme = 'dark';
+
 export function parseTheme(value: string | null | undefined): Theme {
-  return value === 'light' || value === 'dark' ? value : 'system';
+  return THEMES.find((theme) => theme === value) ?? DEFAULT_THEME;
 }
 
 /** Sets `data-theme` on <html>, which the colour tokens in globals.css key off. */
@@ -28,9 +31,10 @@ function initTheme(storageKey: string) {
     try {
       choice = localStorage.getItem(storageKey);
     } catch {
-      // Storage unavailable (some private windows): follow the device.
+      // Storage unavailable (some private windows): use the default.
     }
-    const dark = choice === 'dark' || (choice !== 'light' && media.matches);
+    // Anything but an explicit "light" or "system" is the default, dark (see parseTheme).
+    const dark = choice === 'system' ? media.matches : choice !== 'light';
     root.dataset.theme = dark ? 'dark' : 'light';
   };
   apply();

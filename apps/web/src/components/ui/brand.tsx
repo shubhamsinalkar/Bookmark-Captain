@@ -20,7 +20,7 @@ export function Wordmark({ href, compact }: { href: string; compact?: boolean })
   return (
     <Link
       href={href}
-      className="inline-flex shrink-0 items-center gap-2.5 rounded-lg text-[15px] font-semibold tracking-[-0.01em]"
+      className="inline-flex shrink-0 items-center gap-2.5 rounded-lg text-[17px] font-semibold tracking-[-0.01em]"
     >
       <BrandMark />
       <span className={compact ? 'max-sm:sr-only' : undefined}>Bookmark Captain</span>

@@ -121,14 +121,14 @@ export function InboxView() {
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="min-w-0">
           <h1 className={`${pageTitle} flex items-center gap-3`}>
-            {source && <PlatformLogo platform={source} size={30} />}
+            {source && <PlatformLogo platform={source} size={48} />}
             <span className="truncate">{source ? platformLabel(source) : VIEW_TITLES[view]}</span>
           </h1>
-          <p className={`${hint} mt-1`}>
+          <p className="mt-1.5 text-ink-soft">
             {source ? (
               <>
                 {VIEW_TITLES[view]} from {platformLabel(source)}.{' '}
@@ -258,7 +258,7 @@ function LayoutToggle({
     <div
       role="group"
       aria-label="Layout"
-      className="inline-flex h-9 items-center rounded-[10px] border border-rule-strong bg-surface p-0.5 shadow-card"
+      className="inline-flex h-9 items-center gap-0.5 rounded-full bg-sunken p-1"
     >
       {options.map(({ value, label, icon: Icon }) => (
         <button
@@ -268,7 +268,7 @@ function LayoutToggle({
           aria-pressed={layout === value}
           title={label}
           onClick={() => onChange(value)}
-          className="grid h-full w-8 place-items-center rounded-lg text-ink-soft transition-colors hover:text-ink aria-pressed:bg-sunken aria-pressed:text-ink"
+          className="grid h-full w-8 place-items-center rounded-full text-ink-soft transition-colors hover:text-ink aria-pressed:bg-ink aria-pressed:text-surface"
         >
           <Icon size={16} aria-hidden />
         </button>
@@ -297,11 +297,13 @@ function EmptyState({
   children?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center rounded-3xl border border-dashed border-rule-strong bg-surface/50 px-6 py-14 text-center">
+    <div className="flex flex-col items-center px-6 py-16 text-center">
       {art}
-      <p className="mt-6 text-lg font-semibold tracking-[-0.01em]">{title}</p>
-      <p className={`${hint} mt-1.5 max-w-sm text-balance`}>{body}</p>
-      {children && <div className="mt-6 flex flex-wrap justify-center gap-2">{children}</div>}
+      <p className="mt-8 type-display text-[clamp(2rem,3.4vw,3rem)] leading-none text-balance">
+        {title}
+      </p>
+      <p className="mt-4 max-w-sm text-balance text-ink-soft">{body}</p>
+      {children && <div className="mt-8 flex flex-wrap justify-center gap-2.5">{children}</div>}
     </div>
   );
 }
@@ -386,7 +388,7 @@ function ShortcutHints() {
           {key.split(' ').map((part) => (
             <kbd
               key={part}
-              className="grid h-5 min-w-5 place-items-center rounded border border-rule border-b-2 bg-surface px-1 font-sans text-[11px] font-semibold"
+              className="grid h-5 min-w-5 place-items-center rounded-md bg-quiet px-1.5 font-sans text-[11px] font-bold text-ink"
             >
               {part}
             </kbd>

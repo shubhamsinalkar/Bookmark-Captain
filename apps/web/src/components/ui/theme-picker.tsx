@@ -21,7 +21,7 @@ export function ThemePicker({ inMenu = false }: { inMenu?: boolean }) {
     <div
       role={inMenu ? 'group' : 'radiogroup'}
       aria-label="Theme"
-      className="inline-flex gap-0.5 rounded-[10px] bg-sunken p-0.5"
+      className="inline-flex gap-0.5 rounded-full bg-sunken p-1"
     >
       {OPTIONS.map(({ theme: option, label, Icon }) => {
         const selected = theme === option;
@@ -34,9 +34,9 @@ export function ThemePicker({ inMenu = false }: { inMenu?: boolean }) {
             aria-label={inMenu ? label : undefined}
             title={inMenu ? label : undefined}
             onClick={() => setTheme(option)}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-lg text-[13px] font-medium transition-colors ${
-              inMenu ? 'size-7' : 'px-3 py-1.5'
-            } ${selected ? 'bg-surface text-ink shadow-card' : 'text-ink-soft hover:text-ink'}`}
+            className={`inline-flex items-center justify-center gap-1.5 rounded-full text-[13px] font-medium transition-colors ${
+              inMenu ? 'size-7' : 'px-3.5 py-1.5'
+            } ${selected ? 'bg-ink text-surface' : 'text-ink-soft hover:text-ink'}`}
           >
             <Icon size={14} aria-hidden />
             {!inMenu && label}

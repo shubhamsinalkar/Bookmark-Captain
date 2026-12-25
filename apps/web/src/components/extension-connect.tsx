@@ -147,10 +147,10 @@ export function ExtensionConnect() {
           <BrandMark size={44} />
         </span>
       </div>
-      <h1 className={`${pageTitle} mt-7 text-center`}>
+      <h1 className={`${pageTitle} mt-8 text-center text-balance`}>
         {linked ? 'This browser is connected' : 'Connect the Chrome extension'}
       </h1>
-      <p className={`${hint} mx-auto mt-2 max-w-md text-center`}>
+      <p className="mx-auto mt-3 max-w-md text-center text-ink-soft">
         {linked
           ? 'Your browser bookmarks and the platforms you connect keep arriving in your inbox.'
           : 'It imports your browser bookmarks, keeps them in sync, and reads the saved lists of X, Reddit, Instagram, LinkedIn, YouTube, Substack and other sites.'}

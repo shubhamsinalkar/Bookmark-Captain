@@ -14,8 +14,8 @@ const PLACES: { platform: KnownPlatform; x: number; y: number; size: number; til
 ];
 
 /**
- * Decorative: the platforms you save from, gathered around one tile. Used for empty states
- * and the sign-in page.
+ * Decorative: the platforms you save from, gathered around one tile. Used for the empty
+ * inbox.
  */
 export function LogoOrbit({
   children,
