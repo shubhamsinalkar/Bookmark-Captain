@@ -10,6 +10,7 @@ import { floating, menuItem } from '@/components/ui/styles';
 import { ThemePicker } from '@/components/ui/theme-picker';
 import { useDismiss } from '@/hooks/use-dismiss';
 import { apiFetch } from '@/lib/api/client';
+import { turnOffPush } from '@/lib/push';
 
 export function Avatar({ user, size = 28 }: { user: User; size?: number }) {
   const displayName = user.name ?? user.email;
@@ -48,6 +49,8 @@ export function UserMenu({ user, wide = false }: { user: User; wide?: boolean })
   async function signOut() {
     setSigningOut(true);
     try {
+      // While still signed in: this browser must not keep getting this account's notifications.
+      await turnOffPush().catch(() => undefined);
       await apiFetch<void>('/auth/logout', { method: 'POST' });
     } finally {
       // Even if the request failed, leave the signed-in area; the server re-checks the session.

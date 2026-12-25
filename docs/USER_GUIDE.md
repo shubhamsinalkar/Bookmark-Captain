@@ -293,6 +293,23 @@ and **Esc** clears the selection.
 **Settings → Connected devices** lists the browsers connected to your account (the Chrome
 extension). **Disconnect** there removes that browser's access.
 
+**Settings → Notifications** reminds you about one save at a time, up to three times a day:
+
+| Time (you can change it) | What you get                         |
+| ------------------------ | ------------------------------------ |
+| **Morning**, 9:00        | A 5–15 minute read                   |
+| **Afternoon**, 13:30     | Something under 5 minutes            |
+| **Evening**, 19:30       | A video, a tutorial or a longer read |
+
+- Snoozed items that are back come first, then news that is about to go out of date, then a random
+  unread save. The same save isn't suggested again for 14 days.
+- **Open** opens it; **Tomorrow** snoozes it until 9:00 the next day.
+- At first, only the afternoon reminder is on at weekends.
+- Morning and evening reminders go to your phone if it has them on; the afternoon one goes everywhere.
+- After three days without using any, you get one a day until you use one.
+- Turn it on in each browser where you want it. Signing out turns it off there. On a computer,
+  Chrome has to be running.
+
 **Settings → Password** adds a password to your account (if you only used Google so far) or
 changes it. Changing it asks for the current password and signs out your other devices.
 

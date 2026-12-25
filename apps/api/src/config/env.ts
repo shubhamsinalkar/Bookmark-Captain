@@ -44,6 +44,12 @@ const envSchema = z
     GOOGLE_CLIENT_SECRET: optionalString,
     AUTH_DEV_LOGIN: z.stringbool().default(false),
 
+    // Push notifications: off without both keys (`web-push generate-vapid-keys`).
+    VAPID_PUBLIC_KEY: optionalString,
+    VAPID_PRIVATE_KEY: optionalString,
+    /** What the outside scheduler sends to `POST /reminders/run`; without it, that is refused. */
+    REMINDERS_CRON_SECRET: optionalString.pipe(z.string().min(32).optional()),
+
     // AI enrichment: off unless a provider is configured (see `aiProvidersFromEnv`).
     // Without AI_PROVIDER, setting ANTHROPIC_API_KEY alone selects Claude.
     AI_PROVIDER: optionalString.pipe(z.enum(AI_PROVIDERS).optional()),
@@ -63,6 +69,13 @@ const envSchema = z
         code: 'custom',
         path: ['GOOGLE_CLIENT_SECRET'],
         message: 'GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET must be set together',
+      });
+    }
+    if (Boolean(env.VAPID_PUBLIC_KEY) !== Boolean(env.VAPID_PRIVATE_KEY)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['VAPID_PRIVATE_KEY'],
+        message: 'VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY must be set together',
       });
     }
     if (env.NODE_ENV === 'production' && env.AUTH_DEV_LOGIN) {

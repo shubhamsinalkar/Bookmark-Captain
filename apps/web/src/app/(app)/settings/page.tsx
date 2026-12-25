@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { ConnectedDevices } from '@/components/settings/connected-devices';
+import { NotificationSettings } from '@/components/settings/notification-settings';
 import { PasswordSettings } from '@/components/settings/password-settings';
 import { PlatformConnections } from '@/components/settings/platform-connections';
 import { PlatformLogo } from '@/components/ui/platform-logo';
@@ -81,6 +82,14 @@ export default async function SettingsPage() {
         description="Extensions and apps that can add to your bookmarks. Disconnect any you don’t recognise."
       >
         <ConnectedDevices />
+      </Section>
+
+      <Section
+        id="notifications"
+        title="Notifications"
+        description="Get reminded about your saves, up to three times a day. Turn it on in each browser where you want it."
+      >
+        <NotificationSettings />
       </Section>
 
       <Section

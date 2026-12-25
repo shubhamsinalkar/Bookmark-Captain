@@ -12,6 +12,9 @@ import {
 import type { GoogleOAuthConfig } from './modules/auth/google';
 import { createSessionService, type SessionService } from './modules/auth/session.service';
 import { type BookmarkService, createBookmarkService } from './modules/bookmarks/bookmark.service';
+import { createPushService, type PushService } from './modules/push/push.service';
+import { type PushSender, pushSenderFromEnv } from './modules/push/push-sender';
+import { createReminderService, type ReminderService } from './modules/reminders/reminder.service';
 import { createUserRepository, type UserRepository } from './modules/users/user.repository';
 
 /** Everything route handlers depend on, wired once at startup (and swapped in tests). */
@@ -28,6 +31,10 @@ export interface AppContext {
   enrichment: EnrichmentService | null;
   /** Search by meaning; null without an embedding provider (VOYAGE_API_KEY). */
   search: SearchService | null;
+  /** Push notifications; null without VAPID keys. */
+  push: PushService | null;
+  /** Null without push notifications. */
+  reminders: ReminderService | null;
   /** Null when Google sign-in is not configured. */
   google: GoogleOAuthConfig | null;
 }
@@ -37,9 +44,12 @@ export function createContext({
   logger,
   db,
   ai = aiProvidersFromEnv(env),
+  pushSender = pushSenderFromEnv(env),
 }: Pick<AppContext, 'env' | 'logger' | 'db'> & {
   /** AI providers; defaults to the ones configured in `env`. Tests pass fakes. */
   ai?: ConfiguredAi | null;
+  /** Defaults to web push with the keys in `env`. Tests pass a fake. */
+  pushSender?: PushSender | null;
 }): AppContext {
   const google =
     env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
@@ -50,6 +60,8 @@ export function createContext({
         }
       : null;
   const events = createEventBus();
+  const bookmarks = createBookmarkService(db, events);
+  const push = pushSender ? createPushService(db, pushSender, logger) : null;
 
   return {
     env,
@@ -59,7 +71,7 @@ export function createContext({
     sessions: createSessionService(db, env.SESSION_TTL_DAYS),
     apiTokens: createApiTokenService(db),
     users: createUserRepository(db),
-    bookmarks: createBookmarkService(db, events),
+    bookmarks,
     enrichment: ai?.enricher
       ? createEnrichmentService(db, events, logger, {
           enricher: ai.enricher,
@@ -67,6 +79,8 @@ export function createContext({
         })
       : null,
     search: ai?.embedder ? createSearchService(db, ai.embedder) : null,
+    push,
+    reminders: push ? createReminderService(db, push, bookmarks, logger, env.API_URL) : null,
     google,
   };
 }
