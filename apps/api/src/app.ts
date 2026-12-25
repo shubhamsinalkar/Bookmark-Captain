@@ -13,6 +13,8 @@ import { createAuthRouter } from './modules/auth/auth.routes';
 import { createBookmarksRouter } from './modules/bookmarks/bookmarks.routes';
 import { createEventsRouter } from './modules/events/events.routes';
 import { createHealthRouter } from './modules/health/health.routes';
+import { createPushRouter } from './modules/push/push.routes';
+import { createRemindersRouter } from './modules/reminders/reminders.routes';
 import { createUsersRouter } from './modules/users/users.routes';
 
 const REQUEST_ID_HEADER = 'x-request-id';
@@ -52,6 +54,8 @@ export function createApp(ctx: AppContext): Express {
   app.use('/auth', createAuthRouter(ctx));
   app.use('/api-tokens', createApiTokensRouter(ctx));
   app.use('/bookmarks', createBookmarksRouter(ctx));
+  app.use('/push', createPushRouter(ctx));
+  app.use('/reminders', createRemindersRouter(ctx));
   app.use(createEventsRouter(ctx));
   app.use(createUsersRouter(ctx));
 

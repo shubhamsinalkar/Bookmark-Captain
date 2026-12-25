@@ -7,6 +7,7 @@ import { createApp } from '../src/app';
 import { loadEnv } from '../src/config/env';
 import { createContext } from '../src/context';
 import type { ConfiguredAi } from '../src/modules/ai/providers';
+import type { PushSender } from '../src/modules/push/push-sender';
 
 function requireTestDatabaseUrl(): string {
   const url = process.env.TEST_DATABASE_URL;
@@ -76,9 +77,10 @@ export function createTestHarness() {
     createAppWithContext(
       envOverrides: Record<string, string> = {},
       ai: ConfiguredAi | null = null,
+      pushSender: PushSender | null = null,
     ) {
       const env = createTestEnv(envOverrides);
-      const ctx = createContext({ env, logger: pino({ level: 'silent' }), db, ai });
+      const ctx = createContext({ env, logger: pino({ level: 'silent' }), db, ai, pushSender });
       return { app: createApp(ctx), ctx };
     },
     createApp(envOverrides: Record<string, string> = {}): Express {

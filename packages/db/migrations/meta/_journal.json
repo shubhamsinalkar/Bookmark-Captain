@@ -43,6 +43,20 @@
       "when": 1794595315180,
       "tag": "0005_substack_domain_to_platform",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798176434617,
+      "tag": "0006_push_subscriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798177739701,
+      "tag": "0007_reminders",
+      "breakpoints": true
     }
   ]
 }

@@ -1,7 +1,14 @@
-import { BOOKMARK_STATUSES, ENRICHMENT_STATUSES } from '@bc/shared';
+import {
+  BOOKMARK_STATUSES,
+  ENRICHMENT_STATUSES,
+  type PushDevice,
+  type ReminderSettings,
+  type ReminderSlot,
+} from '@bc/shared';
 import { sql } from 'drizzle-orm';
 import {
   check,
+  date,
   index,
   integer,
   jsonb,
@@ -168,10 +175,67 @@ export const bookmarkEmbeddings = pgTable(
   (t) => [index().on(t.userId)],
 );
 
+/** Browsers that receive push notifications: one row per browser, not per user. */
+export const pushSubscriptions = pgTable(
+  'push_subscriptions',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** The push service URL unique to this browser. Treat as a secret: it is where to send. */
+    endpoint: text().notNull().unique('push_subscriptions_endpoint_unique'),
+    /** The browser's keys, which encrypt each message so the push service can't read it. */
+    p256dh: text().notNull(),
+    auth: text().notNull(),
+    device: text().$type<PushDevice>().notNull(),
+    ...timestamps,
+  },
+  (t) => [index().on(t.userId)],
+);
+
+/** When each user wants reminders. No row: they never turned notifications on. */
+export const reminderSettings = pgTable('reminder_settings', {
+  userId: uuid()
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  /** IANA name, e.g. "Asia/Kolkata". */
+  timeZone: text().notNull(),
+  slots: jsonb().$type<ReminderSettings['slots']>().notNull(),
+  ...timestamps,
+});
+
+/** Reminders sent. The unique key is what stops a slot from being sent twice. */
+export const reminders = pgTable(
+  'reminders',
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    userId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    bookmarkId: uuid()
+      .notNull()
+      .references(() => bookmarks.id, { onDelete: 'cascade' }),
+    slot: text().$type<ReminderSlot>().notNull(),
+    /** The user's own calendar day. */
+    localDate: date().notNull(),
+    /** Why this bookmark was picked (`ReminderReason` in the API), to judge the picker by. */
+    reason: text().notNull(),
+    sentAt: timestamp({ withTimezone: true }).notNull(),
+    /** When the user opened it or chose "Tomorrow". */
+    actedAt: timestamp({ withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('reminders_once_per_slot').on(t.userId, t.localDate, t.slot),
+    index().on(t.bookmarkId, t.sentAt),
+  ],
+);
+
 export type UserRow = typeof users.$inferSelect;
 export type NewUserRow = typeof users.$inferInsert;
 export type SessionRow = typeof sessions.$inferSelect;
 export type ApiTokenRow = typeof apiTokens.$inferSelect;
 export type BookmarkRow = typeof bookmarks.$inferSelect;
 export type NewBookmarkRow = typeof bookmarks.$inferInsert;
+export type PushSubscriptionRow = typeof pushSubscriptions.$inferSelect;
 export type BookmarkEmbeddingRow = typeof bookmarkEmbeddings.$inferSelect;
